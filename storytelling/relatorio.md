@@ -15,16 +15,20 @@
     - MAS entre os ~1.000 filmes de maior faturamento, os mais baratos são os mais bem avaliados (68% contra 45–54%),
     - PORTANTO faturamento e aclamação são dois problemas diferentes, e o orçamento só resolve o primeiro.
 
-## 3. Storyboard (rascunho)
+## 3. Storyboard
 | # | Tempo | Ato | O que é dito (resumo) | Gráfico | Origem |
 |---|---|---|---|---|---|
-| 1 | 0:00–0:30 | Gancho | "Avatar custou US$ 460 milhões e faturou US$ 2,3 bilhões. Toy Story custou US$ 30 milhões e é mais bem avaliado. Carla, quanto vale gastar?" | — (título + pôsteres) | — |
-| 2 | 0:30–1:15 | Contexto | Quem são os 1.000 filmes da base e o recorte (só sucessos acima de US$ 200 mi) | Histograma de faturamento em log | 01_eda.ipynb, seção 5.1 |
-| 3 | 1:15–2:00 | Contexto | Quanto mais caro, mais o filme fatura: 2,4× entre a faixa mais cara e a mais barata | `figures/v1_orcamento_faturamento.png` | 02_modelagem.ipynb, seção 9 |
-| 4 | 2:00–2:45 | Tensão | Mas gastar mais não compra aplauso: 68% dos filmes baratos são bem avaliados | `figures/v2_orcamento_aclamacao.png` | 02_modelagem.ipynb, seção 9 |
-| 5 | 2:45–3:30 | Resolução | Dois modelos com as mesmas informações: o orçamento pesa 67% para prever faturamento e 6% para prever a nota | `figures/v3_peso_orcamento.png` | 02_modelagem.ipynb, seção 9 |
-| 6 | 3:30–4:15 | Resolução | Quanto confiar: erra ~37% no faturamento; acerta 7 em 10 na aclamação (chute acerta 5) | `figures/v4_previsto_real.png` | 02_modelagem.ipynb, seção 9 |
-| 7 | 4:15–5:00 | Desfecho | Recomendação: o orçamento define o teto de bilheteria; a nota depende de duração e gênero (animação e drama). Limitações: só sucessos, associação ≠ causa | — (texto) | 02_modelagem.ipynb, seção 7 |
+| 1 | 0:00–0:30 | Gancho | Avatar: O Caminho da Água × Toy Story: custo e nota | — (slide 1) | data/processed/base_modelagem.csv |
+| 2 | 0:30–0:50 | Contexto | A Carla e a pergunta | — (slide 2) | — |
+| 3 | 0:50–1:20 | Contexto | O recorte: ~1.000 sucessos, 72% abaixo de US$ 500 mi | figures/h1_distribuicao_faturamento.png (slide 5) | 02_modelagem.ipynb, seção 11 |
+| 4 | 1:20–2:00 | Contexto | Os mais caros faturam 2,4× mais | figures/v1_orcamento_faturamento.png (slide 6) | 02_modelagem.ipynb, seção 11 |
+| 5 | 2:00–2:45 | Tensão | 68% dos baratos são bem avaliados, contra 54% dos mais caros | figures/v2_orcamento_aclamacao.png (slide 7) | 02_modelagem.ipynb, seção 11 |
+| 6 | 2:45–3:05 | Resolução | Dois modelos com dados de antes da estreia | — (slide 8) | 02_modelagem.ipynb, seções 1 e 6 |
+| 7 | 3:05–3:35 | Resolução | O orçamento pesa 67% no faturamento e 6% na nota | figures/v3_peso_orcamento.png (slide 9) | 02_modelagem.ipynb, seção 11 |
+| 8 | 3:35–4:10 | Resolução | Erro de 37% (US$ 94 mi contra 131 mi); acerta 7 em 10 | figures/v4_previsto_real.png ou figures/h2_erro_faturamento.png (slide 10) | 02_modelagem.ipynb, seção 11 |
+| 9 | 4:10–4:25 | Resolução | Big Idea e ABT | — (slide 3) | 01_eda.ipynb, seção 1 |
+| 10 | 4:25–4:55 | Desfecho | Recomendação e duas limitações | — (slide 11) | 02_modelagem.ipynb, seção 10 |
+| 11 | 4:55–5:05 | Encerramento | Créditos do grupo | — (slide 12) | — |
 
 ## 4. Resultado e limitações
 - Modelo que foi para o vídeo e por quê: os dois Random Forests (faturamento e aclamação). São os melhores nas duas perguntas e, lado a lado, mostram que o orçamento pesa num caso e não no outro.
